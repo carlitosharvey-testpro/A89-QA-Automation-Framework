@@ -12,8 +12,8 @@ public class ProfileTests extends BaseTest {
         HomePage homePage = new HomePage(driver);
         ProfilePage profilePage = new ProfilePage(driver);
 
-        loginPage.provideEmail("demo@testpro.io")
-                .providePassword("te$t$tudent")
+        loginPage.provideEmail("carlitos@testpro.io")
+                .providePassword("29Praying!")
                 .clickSubmit();
 
         homePage.clickProfileIcon();

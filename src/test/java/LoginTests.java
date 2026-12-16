@@ -25,8 +25,8 @@ public class LoginTests extends BaseTest {
         LoginPage loginPage = new LoginPage(getDriver());
         HomePage homePage = new HomePage(getDriver());
 
-        loginPage.provideEmail("demo@testpro.io")
-                .providePassword("te$t$tudent")
+        loginPage.provideEmail("carlitos@testpro.io")
+                .providePassword("29Praying!")
                 .clickSubmit();
 
         Assert.assertTrue(homePage.isAvatarDisplayed());

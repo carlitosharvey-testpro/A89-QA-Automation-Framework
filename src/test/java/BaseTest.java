@@ -15,6 +15,7 @@ import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
 import java.time.Duration;
+import java.util.HashMap;
 
 // Import necessary packages and classes for working with WebDriver,
 // browser configurations, and executing automated tests using TestNG.
@@ -61,54 +62,65 @@ public class BaseTest {
     // The tearDown() method is executed after each test method (@AfterMethod),
     // and its purpose is to close the WebDriver and remove its instance from ThreadLocal.
 
-    public WebDriver lambdaTest() throws MalformedURLException {
-        String username = "";
-        String authkey = "";
-        String hub = "@hub.lambdatest.com/wd/hub";
+    public WebDriver cloudBrowserSetup() throws MalformedURLException {
+        String hubURL = "https://hub.lambdatest.com/wd/hub";
 
-        DesiredCapabilities caps = new DesiredCapabilities();
-        caps.setCapability("platform", "Windows 10");
-        caps.setCapability("browserName", "Chrome");
-        caps.setCapability("version", "110.0");
-        caps.setCapability("resolution", "1024x768");
-        caps.setCapability("build", "TestNG With Java");
-        caps.setCapability("name", this.getClass().getName());
-        caps.setCapability("plugin", "git-testng");
-        return new RemoteWebDriver(new URL("https://" + username + ":" + authkey + hub), caps);
+        ChromeOptions chromeOptions = new ChromeOptions();
+        chromeOptions.setBrowserVersion("latest");
+        HashMap<String, Object> ltOptions = new HashMap<>();
+
+        ltOptions.put("user", "czar.testpro.io");
+        ltOptions.put("accessKey", "YOUR_ACCESS_KEY");
+        ltOptions.put("build", "Selenium 4");
+        ltOptions.put("name", this.getClass().getName());
+        ltOptions.put("platformName", "Windows 11");
+        ltOptions.put("seCdp", true);
+        ltOptions.put("selenium_version", "4.0.0");
+        // TestMu AI specific capabilities
+        chromeOptions.setCapability("LT:Options", ltOptions);
+
+        return new RemoteWebDriver(new URL(hubURL), chromeOptions);
     }
-    // This lambdaTest() method returns an instance of WebDriver for remote testing using the LambdaTest service.
-
     public WebDriver pickBrowser(String browser) throws MalformedURLException {
-        DesiredCapabilities caps = new DesiredCapabilities();
         String gridURL = "http://10.2.127.17:4444";
 
-        switch (browser) {
-            case "firefox":
-                WebDriverManager.firefoxdriver().setup();
-                return driver = new FirefoxDriver();
-            case "MicrosoftEdge":
-                WebDriverManager.edgedriver().setup();
-                EdgeOptions edgeOptions = new EdgeOptions();
-                edgeOptions.addArguments("--remote-allow-origins=*");
-                return driver = new EdgeDriver(edgeOptions);
-            case "grid-firefox":
-                caps.setCapability("browserName", "firefox");
-                return driver = new RemoteWebDriver(URI.create(gridURL).toURL(), caps);
-            case "grid-edge":
-                caps.setCapability("browserName", "MicrosoftEdge");
-                return driver = new RemoteWebDriver(URI.create(gridURL).toURL(), caps);
-            case "grid-chrome":
-                caps.setCapability("browserName", "chrome");
-                return driver = new RemoteWebDriver(URI.create(gridURL).toURL(), caps);
-            case "cloud":
-                return lambdaTest();
-            default:
+        switch (browser.toLowerCase()) {
+            case "chrome":
                 WebDriverManager.chromedriver().setup();
                 ChromeOptions chromeOptions = new ChromeOptions();
                 chromeOptions.addArguments("--remote-allow-origins=*");
                 return driver = new ChromeDriver(chromeOptions);
+
+            case "firefox":
+                WebDriverManager.firefoxdriver().setup();
+                return driver = new FirefoxDriver();
+
+            case "microsoftedge":
+                WebDriverManager.edgedriver().setup();
+                EdgeOptions edgeOptions = new EdgeOptions();
+                edgeOptions.addArguments("--remote-allow-origins=*");
+                return driver = new EdgeDriver(edgeOptions);
+
+            case "grid-firefox":
+                FirefoxOptions gridFirefoxOptions = new FirefoxOptions();
+                return driver = new RemoteWebDriver(URI.create(gridURL).toURL(), gridFirefoxOptions);
+
+            case "grid-edge":
+                EdgeOptions gridEdgeOptions = new EdgeOptions();
+                return driver = new RemoteWebDriver(URI.create(gridURL).toURL(), gridEdgeOptions);
+
+            case "grid-chrome":
+                ChromeOptions gridChromeOptions = new ChromeOptions();
+                return driver = new RemoteWebDriver(URI.create(gridURL).toURL(), gridChromeOptions);
+
+            case "cloud":
+                return cloudBrowserSetup();
+
+            default:
+                WebDriverManager.chromedriver().setup();
+                ChromeOptions chromeOptions1 = new ChromeOptions();
+                chromeOptions1.addArguments("--remote-allow-origins=*");
+                return driver = new ChromeDriver(chromeOptions1);
         }
     }
-
-    // This pickBrowser() method selects and returns an instance of WebDriver depending on the passed browser parameter.
 }
