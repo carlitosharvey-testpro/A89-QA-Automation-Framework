@@ -96,21 +96,10 @@ public class BaseTest {
                 return driver = new FirefoxDriver();
 
             case "microsoftedge":
-                /*WebDriverManager.edgedriver().setup();
+                WebDriverManager.edgedriver().setup();
                 EdgeOptions edgeOptions = new EdgeOptions();
                 edgeOptions.addArguments("--remote-allow-origins=*");
-                return driver = new EdgeDriver(edgeOptions);*/
-
-                EdgeOptions edgeOptions = new EdgeOptions();
-                String edgeDriverUrl = System.getenv("EDGE_WEBDRIVER_URL");
-
-                if (edgeDriverUrl != null && !edgeDriverUrl.isBlank()) {
-                    edgeOptions.addArguments("--headless=new");
-                    return new RemoteWebDriver(URI.create(edgeDriverUrl).toURL(), edgeOptions);
-                }
-
-                WebDriverManager.edgedriver().setup();
-                return new EdgeDriver(edgeOptions);
+                return driver = new EdgeDriver(edgeOptions);
 
             case "grid-firefox":
                 FirefoxOptions gridFirefoxOptions = new FirefoxOptions();
