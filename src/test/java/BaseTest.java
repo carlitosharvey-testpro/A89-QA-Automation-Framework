@@ -101,6 +101,18 @@ public class BaseTest {
                 edgeOptions.addArguments("--remote-allow-origins=*");
                 return driver = new EdgeDriver(edgeOptions);
 
+            case "microsoftedge-jenkins":
+                EdgeOptions edgeOptionsj = new EdgeOptions();
+                String edgeDriverUrl = System.getenv("EDGE_WEBDRIVER_URL");
+
+                if (edgeDriverUrl != null && !edgeDriverUrl.isBlank()) {
+                    edgeOptionsj.addArguments("--headless=new");
+                    return new RemoteWebDriver(URI.create(edgeDriverUrl).toURL(), edgeOptionsj);
+                }
+
+                WebDriverManager.edgedriver().setup();
+                return new EdgeDriver(edgeOptionsj);
+
             case "grid-firefox":
                 FirefoxOptions gridFirefoxOptions = new FirefoxOptions();
                 return driver = new RemoteWebDriver(URI.create(gridURL).toURL(), gridFirefoxOptions);
